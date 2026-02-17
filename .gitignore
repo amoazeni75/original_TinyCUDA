@@ -6,7 +6,6 @@ build*
 dist
 rtc
 /.cache
-/.vscode
 /.direnv
 /*.jpg
 

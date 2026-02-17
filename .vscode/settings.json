@@ -1,0 +1,154 @@
+{
+	"workbench.sideBar.location": "left",
+	"debugpy.debugJustMyCode": false,
+
+	// Global save actions
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		// Triggers built-in organize imports for supported languages (TS/JS/Go/etc.)
+		"source.organizeImports": "explicit",
+		// Triggers fixers from installed extensions (Ruff, ESLint, etc.)
+		"source.fixAll": "explicit"
+	},
+	// Visual ruler at 300 cols; actual wrapping is handled by formatters/configs below
+	"editor.rulers": [1000],
+	// Optional visual wrap at 300 in the editor (does not change file contents)
+	"editor.wordWrap": "off",
+	"editor.wordWrapColumn": 1000,
+
+	// Prettier: used for many text formats and web langs; set wrap width
+	"prettier.printWidth": 1000,
+
+	// Ruff (Python): organize imports and format; removal of unused imports via lint fix
+	"python.formatting.provider": "none",
+	"ruff.enable": true,
+	"ruff.organizeImports": true,
+	"ruff.format": true,
+	// Keep lint simple and fast; includes I (isort), F (pyflakes unused), E (pycodestyle)
+	"ruff.lint.args": ["--select=E,F,I"],
+	"ruff.lint.enable": true,
+
+	"[python]": {
+		// Use Black as safe fallback formatter; Ruff still runs via codeActions
+		"editor.defaultFormatter": "ms-python.black-formatter",
+		"editor.codeActionsOnSave": {
+			"source.organizeImports": "explicit",
+			"source.fixAll": "explicit"
+		}
+	},
+
+	// C/C++/CUDA: clang-format reads style from .clang-format in repo
+	"[cpp]": {
+		"editor.defaultFormatter": "ms-vscode.cpptools",
+		"editor.formatOnSave": true
+	},
+	"[cuda]": {
+		"editor.defaultFormatter": "ms-vscode.cpptools",
+		"editor.formatOnSave": true
+	},
+
+	// JS/TS/JSON/Markdown, etc. use Prettier
+	"[javascript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[json]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[markdown]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+
+	"files.associations": {
+		"*.json": "json",
+		"*.cu": "cpp",
+		"*.cuh": "cpp",
+		"*.h": "cpp",
+		"any": "cpp",
+		"bitset": "cpp",
+		"memory": "cpp",
+		"random": "cpp",
+		"istream": "cpp",
+		"optional": "cpp",
+		"array": "cpp",
+		"atomic": "cpp",
+		"bit": "cpp",
+		"*.tcc": "cpp",
+		"cctype": "cpp",
+		"cfenv": "cpp",
+		"chrono": "cpp",
+		"clocale": "cpp",
+		"cmath": "cpp",
+		"codecvt": "cpp",
+		"compare": "cpp",
+		"complex": "cpp",
+		"concepts": "cpp",
+		"cstdarg": "cpp",
+		"cstddef": "cpp",
+		"cstdint": "cpp",
+		"cstdio": "cpp",
+		"cstdlib": "cpp",
+		"cstring": "cpp",
+		"ctime": "cpp",
+		"cwchar": "cpp",
+		"cwctype": "cpp",
+		"deque": "cpp",
+		"forward_list": "cpp",
+		"list": "cpp",
+		"map": "cpp",
+		"set": "cpp",
+		"string": "cpp",
+		"unordered_map": "cpp",
+		"vector": "cpp",
+		"exception": "cpp",
+		"algorithm": "cpp",
+		"functional": "cpp",
+		"iterator": "cpp",
+		"memory_resource": "cpp",
+		"numeric": "cpp",
+		"ratio": "cpp",
+		"string_view": "cpp",
+		"system_error": "cpp",
+		"tuple": "cpp",
+		"type_traits": "cpp",
+		"utility": "cpp",
+		"fstream": "cpp",
+		"initializer_list": "cpp",
+		"iomanip": "cpp",
+		"iosfwd": "cpp",
+		"iostream": "cpp",
+		"limits": "cpp",
+		"new": "cpp",
+		"numbers": "cpp",
+		"ostream": "cpp",
+		"semaphore": "cpp",
+		"sstream": "cpp",
+		"stdexcept": "cpp",
+		"stop_token": "cpp",
+		"streambuf": "cpp",
+		"thread": "cpp",
+		"typeindex": "cpp",
+		"typeinfo": "cpp",
+		"valarray": "cpp",
+		"variant": "cpp"
+	},
+	"terminal.integrated.scrollback": 100000,
+	"clang-format.executable": "/usr/bin/clang-format",
+	"clang-format.style": "file",
+	"clang-format.fallbackStyle": "Google",
+
+	// Ensure Ruff picks up repo-level ruff.toml if present
+	"ruff.configuration": "${workspaceFolder}/ruff.toml",
+	// Black formatter: match 300 col width
+	"python.formatting.blackArgs": ["--line-length=300"],
+	// Settings Sync (optional): keep per-machine keybindings separate
+	"settingsSync.keybindingsPerPlatform": true,
+	"python-envs.defaultEnvManager": "ms-python.python:conda",
+	"python-envs.defaultPackageManager": "ms-python.python:conda",
+	"python-envs.pythonProjects": []
+}

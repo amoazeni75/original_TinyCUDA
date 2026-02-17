@@ -1,0 +1,213 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: benchmark TinyCUDA QK fused",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/benchmark/benchmark_TinyCUDA_component_by_component_Q_K_fused.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "9"
+            },
+            "preLaunchTask": "build-cuda-python-interface-complete-install",
+            "stopOnEntry": false,
+            "justMyCode": false,
+            "subProcess": true
+        },
+        {
+            "name": "CUDA-GDB: benchmark TinyCUDA QK fused (launch python)",
+            "type": "cuda-gdb",
+            "request": "launch",
+            "program": "/usr/bin/env",
+            "args": [
+                "python3",
+                "${workspaceFolder}/scripts/benchmark/benchmark_TinyCUDA_component_by_component_Q_K_fused.py"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "9"
+            },
+            "preLaunchTask": "build-cuda-python-interface-complete-install",
+            "stopAtEntry": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow pending breakpoints in CUDA sources",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "CUDA: Attach to Python Process",
+            "type": "cuda-gdb",
+            "request": "attach",
+            "processId": "${command:pickProcess}",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "9"
+            },
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set CUDA focus to device",
+                    "text": "set cuda memcheck on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "CUDA: all_layers_fully_fused",
+            "type": "cuda-gdb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/all_layers_fully_fused",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "build-cuda",
+        },
+        {
+            "name": "CUDA: matmul_debug",
+            "type": "cuda-gdb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/matmul",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "build-cuda",
+        },
+        {
+            "name": "CUDA: benchmark_TinyCUDA QK fused C++ (kernel debug)",
+            "type": "cuda-gdb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/benchmark_TinyCUDA_component_by_component_Q_K_fused_cpp",
+            "args": [
+                "--stage", "0",
+                "--runs", "1",
+                "--warmup", "0",
+                "--profile-runs-only", "0"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "9"
+            },
+            "preLaunchTask": "build-cuda",
+            "stopAtEntry": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow pending breakpoints in CUDA sources",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break when CUDA kernel is launched",
+                    "text": "set cuda break_on_launch application",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "CPPDBG+cuda-gdb: benchmark_TinyCUDA QK fused C++ (fallback)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/benchmark_TinyCUDA_component_by_component_Q_K_fused_cpp",
+            "args": [
+                "--stage", "0",
+                "--runs", "1",
+                "--warmup", "0",
+                "--profile-runs-only", "0"
+            ],
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "CUDA_VISIBLE_DEVICES",
+                    "value": "9"
+                }
+            ],
+            "preLaunchTask": "build-cuda",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow pending breakpoints in CUDA sources",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break when CUDA kernel is launched",
+                    "text": "set cuda break_on_launch application",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "CPPDBG+cuda-gdb: QK fused C++ (step through headers -> kernel)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug/benchmark_TinyCUDA_component_by_component_Q_K_fused_cpp",
+            "args": [
+                "--stage", "0",
+                "--runs", "1",
+                "--warmup", "0",
+                "--profile-runs-only", "0"
+            ],
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "CUDA_VISIBLE_DEVICES",
+                    "value": "9"
+                }
+            ],
+            "preLaunchTask": "build-cuda-step-through",
+            "stopAtEntry": true,
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow pending breakpoints in CUDA sources",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Step into code even without full line info",
+                    "text": "set step-mode on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Break when CUDA kernel is launched",
+                    "text": "set cuda break_on_launch application",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+    ]
+}

@@ -1,0 +1,66 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build-cuda-python-interface-complete-install",
+			"type": "shell",
+			"command": "NVCC_PATH=$(which nvcc 2>/dev/null || find /usr -name nvcc 2>/dev/null | head -1 || echo /usr/local/cuda/bin/nvcc) && cd build_debug && cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CUDA_COMPILER=\"$NVCC_PATH\" -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_CXX_FLAGS_DEBUG=\"-g -O0 -frtti -rdynamic\" -DCMAKE_CUDA_FLAGS=\"-G -O0 -Xcompiler -frtti -Xcompiler=-L/usr/lib/x86_64-linux-gnu\" -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++ -DTCNN_BUILD_EXAMPLES=ON && make -j4 && cd ../bindings/torch && rm -rf tinycudann_bindings tinycudann.egg-info build src dependencies && ln -s ../../src src && ln -s ../../dependencies dependencies && mkdir tinycudann_bindings && MAX_JOBS=20 python -m pip install -e . --no-build-isolation --no-deps",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$nvcc"]
+		},
+		{
+			"label": "build-cuda-remove-all",
+			"type": "shell",
+			"command": "NVCC_PATH=$(which nvcc 2>/dev/null || find /usr -name nvcc 2>/dev/null | head -1 || echo /usr/local/cuda/bin/nvcc) && rm -rf build_debug && mkdir -p build_debug && cd build_debug && cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CUDA_COMPILER=\"$NVCC_PATH\" -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_CXX_FLAGS_DEBUG=\"-g -O0 -frtti -rdynamic\" -DCMAKE_CUDA_FLAGS=\"-G -O0 -Xcompiler -frtti -Xcompiler=-L/usr/lib/x86_64-linux-gnu\" -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++ -DTCNN_BUILD_EXAMPLES=ON &&  make -j",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$nvcc"]
+		},
+		{
+			"label": "build-cuda",
+			"type": "shell",
+			"command": "NVCC_PATH=$(which nvcc 2>/dev/null || find /usr -name nvcc 2>/dev/null | head -1 || echo /usr/local/cuda/bin/nvcc) && cd build_debug && cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CUDA_COMPILER=\"$NVCC_PATH\" -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_CXX_FLAGS_DEBUG=\"-g -O0 -frtti -rdynamic\" -DCMAKE_CUDA_FLAGS=\"-G -O0 -Xcompiler -frtti -Xcompiler=-L/usr/lib/x86_64-linux-gnu\" -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++ -DTCNN_BUILD_EXAMPLES=ON && make -j",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$nvcc"]
+		},
+		{
+			"label": "Format Current File",
+			"type": "shell",
+			"command": "./scripts/format_code.sh",
+			"args": ["${file}"],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Format All C++/CUDA Files",
+			"type": "shell",
+			"command": "./scripts/format_code.sh",
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false
+			},
+			"problemMatcher": []
+		}
+	]
+}
