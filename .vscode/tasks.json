@@ -4,7 +4,10 @@
 		{
 			"label": "build-cuda-python-interface-complete-install",
 			"type": "shell",
-			"command": "NVCC_PATH=$(which nvcc 2>/dev/null || find /usr -name nvcc 2>/dev/null | head -1 || echo /usr/local/cuda/bin/nvcc) && cd build_debug && cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CUDA_COMPILER=\"$NVCC_PATH\" -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_CXX_FLAGS_DEBUG=\"-g -O0 -frtti -rdynamic\" -DCMAKE_CUDA_FLAGS=\"-G -O0 -Xcompiler -frtti -Xcompiler=-L/usr/lib/x86_64-linux-gnu\" -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++ -DTCNN_BUILD_EXAMPLES=ON && make -j4 && cd ../bindings/torch && rm -rf tinycudann_bindings tinycudann.egg-info build src dependencies && ln -s ../../src src && ln -s ../../dependencies dependencies && mkdir tinycudann_bindings && MAX_JOBS=20 python -m pip install -e . --no-build-isolation --no-deps",
+			"command": "PYTHON_BIN=\"${command:python.interpreterPath}\" TCNN_CUDA_ARCHITECTURES=89 MAX_JOBS=20 bash ./scripts/install_local_tinycudann.sh",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
 			"group": {
 				"kind": "build",
 				"isDefault": true
