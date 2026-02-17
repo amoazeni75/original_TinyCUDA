@@ -21,4 +21,4 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 add_executable(bench_mlp_ours bench_mlp_ours.cu)
-target_link_libraries(bench_mlp_ours PUBLIC ${CUDA_LIBRARIES} tiny-cuda-nn cublas)
+target_link_libraries(bench_mlp_ours PUBLIC tiny-cuda-nn cuda cudart cublas)

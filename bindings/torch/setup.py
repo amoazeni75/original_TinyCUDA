@@ -160,19 +160,19 @@ base_definitions.append(f"-DTCNN_HALF_PRECISION={int(enable_half)}")
 
 base_source_files = [
 	"tinycudann/bindings.cpp",
-	"../../dependencies/fmt/src/format.cc",
-	"../../dependencies/fmt/src/os.cc",
-	"../../src/cpp_api.cu",
-	"../../src/common_host.cu",
-	"../../src/encoding.cu",
-	"../../src/object.cu",
-	"../../src/rtc_kernel.cu",
+	"dependencies/fmt/src/format.cc",
+	"dependencies/fmt/src/os.cc",
+	"src/cpp_api.cu",
+	"src/common_host.cu",
+	"src/encoding.cu",
+	"src/object.cu",
+	"src/rtc_kernel.cu",
 ]
 
 if include_networks:
 	base_source_files += [
-		"../../src/network.cu",
-		"../../src/cutlass_mlp.cu",
+		"src/network.cu",
+		"src/cutlass_mlp.cu",
 	]
 else:
 	base_definitions.append("-DTCNN_NO_NETWORKS")
@@ -212,7 +212,7 @@ def make_extension(compute_capability):
 	definitions = base_definitions + [f"-DTCNN_MIN_GPU_ARCH={compute_capability}"]
 
 	if include_networks and compute_capability > 70:
-		source_files = base_source_files + ["../../src/fully_fused_mlp.cu"]
+		source_files = base_source_files + ["src/fully_fused_mlp.cu"]
 	else:
 		source_files = base_source_files
 

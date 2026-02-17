@@ -267,7 +267,8 @@ if (TCNN_BUILD_NO_FWD_BWD)
 endif()
 
 if (TCNN_LINK_CUDA)
-	list(APPEND TCNN_LIBRARIES cuda)
+	# Runtime API symbols (e.g. cudaGetDeviceProperties_v2) live in cudart.
+	list(APPEND TCNN_LIBRARIES cudart)
 	if (TCNN_BUILD_WITH_SHAMPOO)
 		list(APPEND TCNN_LIBRARIES cublas)
 	endif()
@@ -296,6 +297,15 @@ list(APPEND CUDA_NVCC_FLAGS "--expt-relaxed-constexpr")
 
 if (NOT MSVC)
 	set(CUDA_TOOLKIT_ROOT_DIR /opt/cuda/targets/x86_64-linux)
+endif()
+
+if (CMAKE_CUDA_COMPILER_LOADED)
+	get_filename_component(CUDA_COMPILER_BIN "${CMAKE_CUDA_COMPILER}" DIRECTORY)
+	get_filename_component(CUDA_DIR "${CUDA_COMPILER_BIN}" DIRECTORY)
+	link_directories(
+		"${CUDA_DIR}/targets/x86_64-linux/lib"
+		"${CUDA_DIR}/lib64"
+	)
 endif()
 
 set(BUILD_SHARED_LIBS OFF)

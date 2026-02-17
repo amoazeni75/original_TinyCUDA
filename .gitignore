@@ -9,3 +9,28 @@ rtc
 /.vscode
 /.direnv
 /*.jpg
+
+# Python artifacts
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Conda / environment files
+.env
+.env.*
+
+# Torch binding build artifacts
+/bindings/torch/build/
+/bindings/torch/tinycudann_bindings/
+/bindings/torch/tinycudann.egg-info/
+/bindings/torch/src
+/bindings/torch/dependencies
+/bindings/torch/tinycudann/rtc/
+
+# Logs / editor temp
+*.log
+*.tmp
+*.swp
